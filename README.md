@@ -16,8 +16,7 @@ This project focuses on database design, table relationships, constraints, and w
 - A user can be an attendee or an organizer. The default role is attendee.
 - An organizer can create multiple events, but each event belongs to only one organizer.
 - Both attendees and organizers can book tickets, but organizers cannot book their own events.
-- One user can book the same event more than once.
-- The `bookings` table connects users and events and represents their many-to-many attendance relationship.
+- The bookings table connects users and events and represents their many-to-many attendance relationship.
 - Event titles are not unique because different organizers can create events with the same title.
 - Every event starts with all its seats available. Available seats cannot be negative or greater than the total seats.
 - Event prices can be zero, but cannot be negative. Monetary values use two decimal places.
@@ -26,7 +25,7 @@ This project focuses on database design, table relationships, constraints, and w
 - Cancelled bookings are excluded from ticket sales and revenue reports.
 - Passwords are stored as hashed values, never as plain text.
 - All three tables have automatically populated `created_at` and `updated_at` timestamps.
-- SQL keywords are written in UPPERCASE, and table aliases are used to make queries easier to read.
+
 
 ---
 
@@ -38,12 +37,12 @@ Stores information about people using the platform.
 
 **Attributes:**
 
-- `id` (Primary Key, auto-generated)
-- `name` (required)
-- `email` (Unique, required)
-- `password` (required, hashed)
-- `role` (attendee or organizer, default attendee)
-- `created_at`, `updated_at`
+- id (Primary Key, auto-generated)
+- name (required)
+- email (Unique, required)
+- password (required, hashed)
+- role (attendee or organizer, default attendee)
+- created_at, updated_at 
 
 ### Events Table
 
@@ -51,17 +50,17 @@ Stores all events created by organizers.
 
 **Attributes:**
 
-- `id` (Primary Key, auto-generated)
-- `title` (required, not unique)
-- `description` (required)
-- `category` (required)
-- `date` (required, date and time)
-- `location` (required)
-- `total_seats` (greater than 0)
-- `available_seats` (between 0 and total_seats)
-- `price` (0 or more, two decimal places)
-- `organizer_id` (Foreign Key referencing Users)
-- `created_at`, `updated_at`
+- id (Primary Key, auto-generated)
+- title (required, not unique)
+- description (required)
+- category (required)
+- date (required, date and time)
+- location (required)
+- total_seats (greater than 0)
+- available_seats (between 0 and total_seats)
+- price (0 or more, two decimal places)
+- organizer_id (Foreign Key referencing Users)
+- created_at, updated_at
 
 ### Bookings Table
 
@@ -69,13 +68,13 @@ Stores ticket bookings and connects users with events.
 
 **Attributes:**
 
-- `id` (Primary Key, auto-generated)
-- `event_id` (Foreign Key referencing Events)
-- `attendee_id` (Foreign Key referencing Users)
-- `tickets_booked` (at least 1)
-- `total_price` (0 or more, two decimal places, fixed at booking time)
-- `status` (confirmed or cancelled, default confirmed)
-- `created_at`, `updated_at`
+- id (Primary Key, auto-generated)
+- event_id (Foreign Key referencing Events)
+- attendee_id (Foreign Key referencing Users)
+- tickets_booked (at least 1)
+- total_price (0 or more, two decimal places, fixed at booking time)
+- status (confirmed or cancelled, default confirmed)
+- created_at,updated_at
 
 ---
 
@@ -92,7 +91,7 @@ Stores ticket bookings and connects users with events.
 
 ## ERD
 
-[EventHive Database Design]
+[EventHive Database Design]: https://drawsql.app/teams/sultana-jahan/diagrams/eventhive
 
 The ERD shows the three tables, their primary and foreign keys, and the relationships between them.
 
@@ -177,7 +176,7 @@ Finally, the results are sorted by revenue from highest to lowest. If two events
 
 ## Viva Video
 
-**Video submission link:** 
+**Video submission link:** https://drive.google.com/file/d/1Kw9ZZHMo6yP6cnXJ2u7wosmLspE8wbHa/view?usp=sharing
 
 The video covers the four required topics:
 
