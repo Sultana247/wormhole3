@@ -91,7 +91,8 @@ Stores ticket bookings and connects users with events.
 
 ## ERD
 
-[EventHive Database Design]: https://drawsql.app/teams/sultana-jahan/diagrams/eventhive
+[EventHive Database Design]
+Diagram link: https://drawsql.app/teams/sultana-jahan/diagrams/eventhive
 
 The ERD shows the three tables, their primary and foreign keys, and the relationships between them.
 
